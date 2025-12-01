@@ -1,0 +1,32 @@
+<!DOCTYPE HTML>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <title>Karate Timeline</title>
+    <style>
+      body, html { font-family: arial, sans-serif; font-size: 11pt; }
+      #visualization { box-sizing: border-box; width: 100%; height: 300px; }
+      .vis-item.failed { background-color: #F2928C; }
+      .page-heading { padding: 0.5em; margin-bottom: 0.5em; background-color: lightcyan; border: 1px solid gray; }
+    </style>
+    <script src="res/vis.min.js"></script>
+    <link href="res/vis.min.css" rel="stylesheet" type="text/css" />
+  </head>
+  <body>
+    <div class="page-heading">
+      <a href="karate-summary.html">Summary</a>
+    </div>     
+    <div id="visualization"></div>
+    <script>
+var groups = [{"content":"main","id":1}];
+var items = [{"id":1,"group":1,"content":"delete[1:3]","start":1764566507268,"end":1764566508620,"title":"delete[1:3] 10:51:47.268-10:51:48.620 Test a sample DELETE API"},{"id":2,"group":1,"content":"get[1:3]","start":1764566509508,"end":1764566509709,"title":"get[1:3] 10:51:49.508-10:51:49.709 Test a sample GET API"},{"id":3,"group":1,"content":"patch[1:3]","start":1764566509837,"end":1764566510360,"title":"patch[1:3] 10:51:49.837-10:51:50.360 Test a sample PATCH API"},{"id":4,"group":1,"content":"post[1:3]","start":1764566510482,"end":1764566510877,"title":"post[1:3] 10:51:50.482-10:51:50.877 Test a sample POST API"},{"id":5,"group":1,"content":"put[1:3]","start":1764566510972,"end":1764566511395,"title":"put[1:3] 10:51:50.972-10:51:51.395 Test a sample PUT API"}];
+</script>
+    <script>
+      var container = document.getElementById('visualization');
+      var timeline = new vis.Timeline(container);
+      timeline.setOptions({groupOrder: 'content'});
+      timeline.setGroups(new vis.DataSet(groups));
+      timeline.setItems(new vis.DataSet(items));
+    </script>
+  </body>
+</html>
